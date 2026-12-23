@@ -140,6 +140,8 @@ public:
     virtual void SetBufferCursor(GlyphIterator location);
     virtual void MoveCursorY(int yDistance, LineLocation clampLocation = LineLocation::LineLastNonCR);
     virtual NVec2i BufferToDisplay();
+    // The place and the size of the cursor on the display, in pixels
+    void GetCursorInfo(NVec2f& pos, NVec2f& size);
 
     // Flags
     virtual void SetWindowFlags(uint32_t windowFlags);
@@ -196,7 +198,6 @@ private:
     void DisableToolTipTillMove();
 
     NVec4f ModifyBackgroundColor(ThemeColor color) const;
-    void GetCursorInfo(NVec2f& pos, NVec2f& size);
 
     void PlaceToolTip(const NVec2f& pos, ToolTipPos location, uint32_t lineGap, const std::shared_ptr<RangeMarker> spMarker);
 
